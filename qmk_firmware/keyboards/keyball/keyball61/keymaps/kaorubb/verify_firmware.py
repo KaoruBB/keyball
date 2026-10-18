@@ -20,12 +20,16 @@ class FirmwareTest(shared['FirmwareTest']):
         addr,sz = cls.symbols['kaorubb_keymaps']
         data = bytes(cls.memory[i] for i in range(addr,addr+sz))
         layers = list(struct.iter_unpack('<44H', data))
+        addr,sz = cls.symbols['kaorubb_mouse_keys']
+        mouse = [1]*44
+        mouse[31:34] = struct.unpack('<3H', bytes(cls.memory[i] for i in range(addr,addr+sz)))
+        layers.append(tuple(mouse))
         addr,sz = cls.symbols['kaorubb_key_positions']
         positions = bytes(cls.memory[i] for i in range(addr,addr+sz))
         return [tuple(layer[pos-1] if pos else 0 for pos in positions) for layer in layers]
 
     def test_compact_storage_fits_all_layers(self):
-        self.assertEqual(self.symbols['kaorubb_keymaps'][1], 13*44*2)
+        self.assertEqual(self.symbols['kaorubb_keymaps'][1], 12*44*2)
         self.assertEqual(self.symbols['kaorubb_key_positions'][1], 80)
         self.assertNotIn('keymaps', self.symbols, 'Unused introspection array must be removed by LTO')
 
@@ -38,11 +42,6 @@ class FirmwareTest(shared['FirmwareTest']):
             for pos,key in enumerate(layer):
                 if pos not in active: self.assertEqual(key, 0, f'Unused matrix position {pos}')
             for pos in extra: self.assertEqual(layer[pos], 0)
-
-    def test_no_keys_require_disabled_features(self):
-        for layer in self.physical_keys:
-            for key in layer:
-                self.assertFalse(0x5280 <= key <= 0x52bf, 'One Shot is disabled to save flash')
 
     def test_usb_identity_is_keyball61(self):
         addr,sz = self.symbols['DeviceDescriptor']

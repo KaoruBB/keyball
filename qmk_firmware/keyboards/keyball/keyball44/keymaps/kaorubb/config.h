@@ -10,3 +10,6 @@
 
 #define POINTING_DEVICE_AUTO_MOUSE_ENABLE
 #define AUTO_MOUSE_DEFAULT_LAYER 12
+
+// No layer uses OSM/OSL; consumer controls need the remaining AVR flash space.
+#define NO_ACTION_ONESHOT

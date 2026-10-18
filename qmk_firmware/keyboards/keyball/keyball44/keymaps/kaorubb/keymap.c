@@ -17,7 +17,7 @@ enum layers {
     LINUX_SETTINGS,
     MAC_BASE = PROFILE_MAC,
     MAC_NUM,
-    MAC_SHORTCUT,
+    MAC_FN,
     MAC_SETTINGS,
     WIN_BASE = PROFILE_WINDOWS,
     WIN_NUM,
@@ -65,7 +65,7 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
         KC_TAB,         KC_Q,           KC_W,           KC_E,       KC_R,       KC_T,       KC_Y,           KC_U,       KC_I,       KC_O,           KC_P,               KC_EQL,
         LCTL_T(KC_ESC), LCTL_T(KC_A),   LALT_T(KC_S),   KC_D,       KC_F,       KC_G,       KC_H,           KC_J,       KC_K,       RALT_T(KC_L),   RCTL_T(KC_SCLN),    RCTL_T(KC_QUOT),
         KC_LSFT,        KC_Z,           KC_X,           KC_C,       KC_V,       KC_B,       KC_N,           KC_M,       KC_COMM,    KC_DOT,         KC_SLSH,            RSFT_T(KC_MINS),
-        LCTL_T(KC_F3), LT(MAC_SETTINGS, KC_KB_MUTE), TT(MAC_NUM), KC_SPC, KC_BSPC,        KC_RSFT, KC_LGUI, RCTL_T(KC_ENT)
+        MO(MAC_FN), LT(MAC_SETTINGS, KC_KB_MUTE), TT(MAC_NUM), KC_SPC, KC_BSPC,        KC_RSFT, KC_LGUI, RCTL_T(KC_ENT)
     ),
 
     [MAC_NUM] = KAORUBB_LAYOUT(
@@ -75,18 +75,18 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_BSPC,                                     KC_RSFT, KC_LGUI, LCTL(LSFT(KC_SCLN))
     ),
 
-    [MAC_SHORTCUT] = KAORUBB_LAYOUT(
-        KC_LALT,        LCTL(KC_1),     LCTL(KC_2),     LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), KC_F6,          KC_F7,      KC_F8,      LCA(KC_O),      LCA(KC_P),          LCA(KC_R),
-        KC_TRNS,        LCTL(KC_6),     LCTL(KC_7),     LCTL(KC_8), LCTL(KC_9), LCTL(KC_0), LCA(KC_H),      LCA(KC_J),  LCA(KC_K),  LCA(KC_L),      KC_LNG1,            KC_TRNS,
-        KC_TRNS,        LCA(KC_1),      LCA(KC_2),      LCA(KC_3),  LCA(KC_4),  LCA(KC_5),  LCA(KC_N),      LCA(KC_M),  KC_TRNS,    KC_TRNS,        KC_LNG4,            KC_TRNS,
-        KC_0, KC_DOT, KC_LSFT, KC_LGUI, LCA(KC_BSPC),                                   KC_RSFT, KC_LGUI, KC_TRNS
+    [MAC_FN] = KAORUBB_LAYOUT(
+        KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS
     ),
 
     [MAC_SETTINGS] = KAORUBB_LAYOUT(
-        UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F8,      KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
-        KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
-        UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
-        KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
+        UG_TOGG, KC_BRID,         KC_BRIU, KC_MCTL, KC_LPAD, UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD,
+        KC_LCTL, LCTL_T(KC_VOLD), KC_VOLU, KC_F13,  KC_F14,  KC_F15,  KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_VOLU,
+        UG_PREV, RGB_M_P,        RGB_M_B, UG_SPDU, UG_SPDD, RGB_M_R, RGB_M_TW, RGB_M_T, RGB_M_X, DB_TOGG, KC_F20, KBC_SAVE,
+        KC_TRNS, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS, KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
     [WIN_BASE] = KAORUBB_LAYOUT(
         KC_TAB,         KC_Q,           KC_W,           KC_E,       KC_R,       KC_T,       KC_Y,       KC_U,       KC_I,       KC_O,           KC_P,               KC_EQL,
@@ -116,12 +116,14 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
 
+#ifndef KAORUBB_DYNAMIC_MOUSE
     [MOUSE] = KAORUBB_LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_BTN2, SCRL_MO, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS
     ),
+#endif
 };
 
 // https://docs.qmk.fm/features/key_overrides
@@ -247,7 +249,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     // Keep the same physical Mute held while the profile's settings layer changes.
     if (IS_QK_LAYER_TAP(keycode) && QK_LAYER_TAP_GET_TAP_KEYCODE(keycode) == KC_KB_MUTE && !record->tap.count) {
         settings_held = record->event.pressed;
-        uint8_t layer = get_highest_layer(default_layer_state) + 3;
+        uint8_t layer = profile_selection.current + 3;
         if (settings_held) layer_on(layer);
         else layer_off(layer);
         return false;
@@ -267,7 +269,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             uint8_t key = record->event.key.row < MATRIX_ROWS / 2 ? 1 : 2;
             if (record->event.pressed) scroll_keys |= key;
             else scroll_keys &= ~key;
-            keyball_set_scroll_mode(scroll_keys || layer_state_cmp(layer_state, get_highest_layer(default_layer_state) + 3));
+            keyball_set_scroll_mode(scroll_keys || layer_state_cmp(layer_state, profile_selection.current + 3));
             return false;
         }
         case PROFILE_CYCLE:
@@ -282,7 +284,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-    uint8_t base = get_highest_layer(default_layer_state);
+    uint8_t base = profile_selection.current;
+    // Fn must take priority over the higher settings layer, in either press order.
+    // Restore settings on Fn release only while its physical Mute is still held.
+    if (base == MAC_BASE && settings_held) {
+        if (layer_state_cmp(state, MAC_FN)) state &= ~((layer_state_t)1 << MAC_SETTINGS);
+        else state |= (layer_state_t)1 << MAC_SETTINGS;
+    }
     // TT inverts its layer on release; a held key from the old profile must not restore that layer.
     layer_state_t profile_layers = (layer_state_t)0xF << base;
     state &= profile_layers | ((layer_state_t)1 << MOUSE);
@@ -297,7 +305,7 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 #    include "lib/oledkit/oledkit.h"
 
 void oledkit_render_info_user(void) {
-    uint8_t base = get_highest_layer(default_layer_state);
+    uint8_t base = profile_selection.current;
     oled_set_cursor(0, 0);
     oled_write_P(base == WIN_BASE ? PSTR("Win JIS  ") : base == MAC_BASE ? PSTR("Mac US   ") : PSTR("Linux US "), false);
     if (layer_state_cmp(layer_state, MOUSE)) {

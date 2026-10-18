@@ -102,7 +102,7 @@ class FirmwareTest(unittest.TestCase):
         self.assertEqual(self.row(0,5), (0x3134,0x3133,0x380f,0x0e,0x0d,0x0b))
         self.assertEqual(self.row(4,5), (0x3134,0x3133,0x340f,0x0e,0x0d,0x0b))
         self.assertEqual(self.row(0,3)[1:], (0,0x437f,0x52c1,0x242c,0x2a))
-        self.assertEqual(self.row(4,3)[1:], (0x213c,0x477f,0x52c5,0x2c,0x2a))
+        self.assertEqual(self.row(4,3)[1:], (0x5226,0x477f,0x52c5,0x2c,0x2a))
         self.assertEqual(self.row(0,7), (0,0x3128,0,0,0xe6,0xe5))
         self.assertEqual(self.row(4,7), (0,0x3128,0,0,0xe3,0xe5))
 
@@ -121,14 +121,33 @@ class FirmwareTest(unittest.TestCase):
         for layer in (3,7,11):
             self.assertEqual(self.row(layer,3)[4:], (0x7e40,1))
             self.assertEqual(self.row(layer,7)[5], 1)
-            self.assertEqual(self.row(layer,5)[0], 0x80)  # Keyboard Volume up
-            self.assertEqual(self.row(layer,4)[0:2], (0x81,0x7f))  # Keyboard Volume down, Mute
-            self.assertEqual(self.row(layer,3)[1:3], (0x7e00,0x7e00))  # PDF's two Keyball reset keys
+            self.assertEqual(self.row(layer,5)[0], 0xa9 if layer == 7 else 0x80)  # Keyboard Volume up
+            self.assertEqual(self.row(layer,4)[0:2], (0xaa,0xa8) if layer == 7 else (0x81,0x7f))  # Keyboard Volume down, Mute
+            self.assertEqual(self.row(layer,3)[1:3], (1,0x7e00) if layer == 7 else (0x7e00,0x7e00))  # PDF's two Keyball reset keys
         self.assertEqual(self.row(3,4)[3], 0x45)  # Linux F12
-        self.assertEqual(self.row(7,4)[3], 0x41)  # Mac F8
+        self.assertEqual(self.row(7,0), (0x7820,0xbe,0xbd,0xc1,0xc2,0x7828))
+        self.assertEqual(self.row(7,4), (0xaa,0xa8,0xab,0xae,0xac,0x7827))
+        self.assertEqual(self.row(7,1)[1:3], (0x21aa,0xa9))  # Volume down / Ctrl hold, volume up
+
+    def test_consumer_control_report_is_enabled(self):
+        addr,sz = self.symbols['SharedReport']
+        report = bytes(self.memory[i] for i in range(addr,addr+sz))
+        self.assertIn(bytes.fromhex('050c0901a101'), report)  # Consumer Control application
+
+    def test_no_keys_require_oneshot(self):
+        for layer in self.keys:
+            for key in layer: self.assertFalse(0x5280 <= key <= 0x52bf)
+
+    def test_mac_fn_layer(self):
+        self.assertEqual(self.row(6,0), tuple(range(0x3a,0x40)))
+        self.assertEqual(self.row(6,4), tuple(reversed(range(0x40,0x46))))
+        self.assertEqual(self.keys[6][19], 1)  # Fn remains transparent for release
+        for pos in list(range(6,24)) + list(range(30,48)):
+            self.assertEqual(self.keys[6][pos], 0 if pos in (18,42,44,45) else 1)
+
 
     def test_shortcut_chords(self):
-        for layer in (2,6):
+        for layer in (2,10):
             self.assertEqual(self.row(layer,0), (0xe2,0x011e,0x011f,0x0120,0x0121,0x0122))
             self.assertEqual(self.row(layer,2), (1,0x051e,0x051f,0x0520,0x0521,0x0522))
             self.assertEqual(self.row(layer,4), (0x0515,0x0513,0x0512,0x41,0x40,0x3f))
@@ -150,14 +169,17 @@ class FirmwareTest(unittest.TestCase):
         layers = json.loads(backup.read_text())['layers']
         unused = {18,42,44,45}
         changed = {
+            (0,19): 0x5226,  # Fn replaces Ctrl/F3
             (0,20): 0x477f, (0,21): 0x52c5,  # local layers 3/1 become 7/5
-            (2,46): 0xe3,  # 0x10e3 has a right-side marker with no mods; it sends Left GUI
-            (3,7): 0x2144,  # user prefers PDF's Ctrl/F11 over the live plain F11
+            (3,1): 0xbe, (3,2): 0xbd, (3,3): 0xc1, (3,4): 0xc2, (3,5): 0x7828,
+            (3,6): 0xe0, (3,7): 0x21aa, (3,8): 0xa9,
+            (3,19): 1, (3,24): 0xaa, (3,25): 0xa8, (3,26): 0xab,
+            (3,27): 0xae, (3,28): 0xac, (3,29): 0x7827, (3,30): 0xa9,
             (3,22): 0x7e40, (3,23): 1, (3,47): 1,
         }
         for layer in range(4):
             for pos,old in enumerate(layers[layer]):
-                if pos in unused: continue
+                if pos in unused or layer == 2: continue  # The previously unreachable layer is now Fn.
                 with self.subTest(layer=layer, row=pos//6, col=pos%6):
                     self.assertEqual(self.keys[layer+4][pos], changed.get((layer,pos),old))
 
