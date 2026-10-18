@@ -3,6 +3,13 @@
 #include "keymap_japanese.h"
 #include "profile-selection.h"
 
+#ifndef KAORUBB_LAYOUT
+#    define KAORUBB_LAYOUT LAYOUT_right_ball
+#endif
+#ifndef KAORUBB_KEYMAP_STORAGE
+#    define KAORUBB_KEYMAP_STORAGE keymaps[][MATRIX_ROWS][MATRIX_COLS]
+#endif
+
 enum layers {
     LINUX_BASE = PROFILE_LINUX,
     LINUX_NUM,
@@ -25,91 +32,91 @@ enum custom_keycodes {
 
 // PDF labels above a key are chords; labels below it are hold actions.
 // Layer 2 is retained as a reference, with no key that activates it.
-const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [LINUX_BASE] = LAYOUT_right_ball(
+const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
+    [LINUX_BASE] = KAORUBB_LAYOUT(
         KC_TAB,         KC_Q,           KC_W,           KC_E,       KC_R,       KC_T,       KC_Y,       KC_U,       KC_I,       KC_O,           KC_P,               KC_EQL,
         LCTL_T(KC_ESC), LCTL_T(KC_A),   LGUI_T(KC_S),   KC_D,       KC_F,       KC_G,       KC_H,       KC_J,       KC_K,       RGUI_T(KC_L),   RCTL_T(KC_SCLN),    RCTL_T(KC_QUOT),
         KC_LSFT,        KC_Z,           KC_X,           KC_C,       KC_V,       KC_B,       KC_N,       KC_M,       KC_COMM,    KC_DOT,         KC_SLSH,            RSFT_T(KC_MINS),
         KC_NO, LT(LINUX_SETTINGS, KC_KB_MUTE), TT(LINUX_NUM), LALT_T(KC_SPC), KC_BSPC,    KC_RSFT, KC_RALT, RCTL_T(KC_ENT)
     ),
 
-    [LINUX_NUM] = LAYOUT_right_ball(
+    [LINUX_NUM] = KAORUBB_LAYOUT(
         KC_GRV,         KC_1,           KC_2,           KC_3,       KC_4,       KC_5,       KC_6,           KC_7,       KC_8,       KC_9,           KC_0,               KC_RALT,
         KC_LCTL,        LCTL_T(KC_6),   LGUI_T(KC_7),   KC_8,       KC_9,       KC_0,       S(KC_BTN1),     KC_BTN1,    KC_BTN2,    RGUI_T(KC_LBRC),RCTL_T(KC_RBRC),    KC_RCTL,
         KC_LSFT,        SCRL_MO,        KC_TRNS,        KC_LBRC,    KC_RBRC,    KC_TRNS,    LGUI(KC_X),     KC_PGDN,    KC_PGUP,    KC_DOT,         KC_BSLS,            RSFT_T(KC_MINS),
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_BSPC,                                     KC_RSFT, KC_RALT, LCTL(LSFT(KC_SCLN))
     ),
 
-    [LINUX_SHORTCUT] = LAYOUT_right_ball(
+    [LINUX_SHORTCUT] = KAORUBB_LAYOUT(
         KC_LALT,        LCTL(KC_1),     LCTL(KC_2),     LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), KC_F6,          KC_F7,      KC_F8,      LCA(KC_O),      LCA(KC_P),          LCA(KC_R),
         KC_TRNS,        LCTL(KC_6),     LCTL(KC_7),     LCTL(KC_8), LCTL(KC_9), LCTL(KC_0), LCA(KC_H),      LCA(KC_J),  LCA(KC_K),  LCA(KC_L),      KC_LNG1,            KC_TRNS,
         KC_TRNS,        LCA(KC_1),      LCA(KC_2),      LCA(KC_3),  LCA(KC_4),  LCA(KC_5),  LCA(KC_N),      LCA(KC_M),  KC_TRNS,    KC_TRNS,        KC_LNG4,            KC_TRNS,
         KC_0, KC_DOT, KC_LSFT, KC_LGUI, LCA(KC_BSPC),                                   KC_RGUI, KC_RSFT, KC_TRNS
     ),
 
-    [LINUX_SETTINGS] = LAYOUT_right_ball(
+    [LINUX_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F12,     KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
         KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
         UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
 
-    [MAC_BASE] = LAYOUT_right_ball(
+    [MAC_BASE] = KAORUBB_LAYOUT(
         KC_TAB,         KC_Q,           KC_W,           KC_E,       KC_R,       KC_T,       KC_Y,           KC_U,       KC_I,       KC_O,           KC_P,               KC_EQL,
         LCTL_T(KC_ESC), LCTL_T(KC_A),   LALT_T(KC_S),   KC_D,       KC_F,       KC_G,       KC_H,           KC_J,       KC_K,       RALT_T(KC_L),   RCTL_T(KC_SCLN),    RCTL_T(KC_QUOT),
         KC_LSFT,        KC_Z,           KC_X,           KC_C,       KC_V,       KC_B,       KC_N,           KC_M,       KC_COMM,    KC_DOT,         KC_SLSH,            RSFT_T(KC_MINS),
         LCTL_T(KC_F3), LT(MAC_SETTINGS, KC_KB_MUTE), TT(MAC_NUM), KC_SPC, KC_BSPC,        KC_RSFT, KC_LGUI, RCTL_T(KC_ENT)
     ),
 
-    [MAC_NUM] = LAYOUT_right_ball(
+    [MAC_NUM] = KAORUBB_LAYOUT(
         KC_GRV,         KC_1,           KC_2,           KC_3,       KC_4,          KC_5,    KC_6,           KC_7,       KC_8,       KC_9,           KC_0,               KC_RALT,
         KC_LCTL,        LCTL_T(KC_6),   LALT_T(KC_7),   LSFT_T(KC_8),LGUI_T(KC_9), KC_0,    S(KC_BTN1),     KC_BTN1,    KC_BTN2,    RALT_T(KC_LBRC),RGUI_T(KC_RBRC),    KC_RCTL,
         KC_LSFT,        SCRL_MO,        KC_TRNS,        KC_LBRC,    KC_RBRC,       KC_TRNS, KC_N,           KC_M,       KC_COMM,    KC_DOT,         KC_BSLS,            RSFT_T(KC_MINS),
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_BSPC,                                     KC_RSFT, KC_LGUI, LCTL(LSFT(KC_SCLN))
     ),
 
-    [MAC_SHORTCUT] = LAYOUT_right_ball(
+    [MAC_SHORTCUT] = KAORUBB_LAYOUT(
         KC_LALT,        LCTL(KC_1),     LCTL(KC_2),     LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), KC_F6,          KC_F7,      KC_F8,      LCA(KC_O),      LCA(KC_P),          LCA(KC_R),
         KC_TRNS,        LCTL(KC_6),     LCTL(KC_7),     LCTL(KC_8), LCTL(KC_9), LCTL(KC_0), LCA(KC_H),      LCA(KC_J),  LCA(KC_K),  LCA(KC_L),      KC_LNG1,            KC_TRNS,
         KC_TRNS,        LCA(KC_1),      LCA(KC_2),      LCA(KC_3),  LCA(KC_4),  LCA(KC_5),  LCA(KC_N),      LCA(KC_M),  KC_TRNS,    KC_TRNS,        KC_LNG4,            KC_TRNS,
         KC_0, KC_DOT, KC_LSFT, KC_LGUI, LCA(KC_BSPC),                                   KC_RSFT, KC_LGUI, KC_TRNS
     ),
 
-    [MAC_SETTINGS] = LAYOUT_right_ball(
+    [MAC_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F8,      KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
         KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
         UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
-    [WIN_BASE] = LAYOUT_right_ball(
+    [WIN_BASE] = KAORUBB_LAYOUT(
         KC_TAB,         KC_Q,           KC_W,           KC_E,       KC_R,       KC_T,       KC_Y,       KC_U,       KC_I,       KC_O,           KC_P,               KC_EQL,
         LCTL_T(KC_ESC), LCTL_T(KC_A),   LGUI_T(KC_S),   KC_D,       KC_F,       KC_G,       KC_H,       KC_J,       KC_K,       RGUI_T(KC_L),   RCTL_T(KC_SCLN),    RCTL_T(KC_QUOT),
         KC_LSFT,        KC_Z,           KC_X,           KC_C,       KC_V,       KC_B,       KC_N,       KC_M,       KC_COMM,    KC_DOT,         KC_SLSH,            RSFT_T(KC_MINS),
         KC_NO, LT(WIN_SETTINGS, KC_KB_MUTE), LT(WIN_NUM, KC_LNG2), LALT_T(KC_SPC), KC_BSPC, KC_RSFT, RALT_T(KC_LNG1), RCTL_T(KC_ENT)
     ),
 
-    [WIN_NUM] = LAYOUT_right_ball(
+    [WIN_NUM] = KAORUBB_LAYOUT(
         KC_GRV,         KC_1,           KC_2,           KC_3,       KC_4,       KC_5,       KC_6,           KC_7,       KC_8,       KC_9,           KC_0,               JP_YEN,
         KC_LCTL,        LCTL_T(KC_6),   LGUI_T(KC_7),   KC_8,       KC_9,       KC_0,       S(KC_BTN1),     KC_BTN1,    KC_BTN2,    RGUI_T(KC_LBRC),RCTL_T(KC_RBRC),    KC_RCTL,
         KC_LSFT,        SCRL_MO,        KC_TRNS,        KC_LBRC,    KC_RBRC,    KC_TRNS,    LGUI(KC_X),     KC_PGDN,    KC_PGUP,    KC_DOT,         KC_BSLS,            RSFT_T(KC_MINS),
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_BSPC,                                     KC_RSFT, KC_TRNS, LCTL(JP_COLN)
     ),
 
-    [WIN_SHORTCUT] = LAYOUT_right_ball(
+    [WIN_SHORTCUT] = KAORUBB_LAYOUT(
         KC_LALT,        LCTL(KC_1),     LCTL(KC_2),     LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), KC_F6,          KC_F7,      KC_F8,      LCA(KC_O),      LCA(KC_P),          LCA(KC_R),
         KC_TRNS,        LCTL(KC_6),     LCTL(KC_7),     LCTL(KC_8), LCTL(KC_9), LCTL(KC_0), LCA(KC_H),      LCA(KC_J),  LCA(KC_K),  LCA(KC_L),      KC_LNG1,            KC_TRNS,
         KC_TRNS,        LCA(KC_1),      LCA(KC_2),      LCA(KC_3),  LCA(KC_4),  LCA(KC_5),  LCA(KC_N),      LCA(KC_M),  KC_TRNS,    KC_TRNS,        KC_LNG2,            KC_TRNS,
         KC_0, KC_DOT, KC_LSFT, KC_LGUI, LCA(KC_BSPC),                                   KC_RGUI, KC_RSFT, KC_TRNS
     ),
 
-    [WIN_SETTINGS] = LAYOUT_right_ball(
+    [WIN_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F12,     KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
         KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
         UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
 
-    [MOUSE] = LAYOUT_right_ball(
+    [MOUSE] = KAORUBB_LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_BTN2, SCRL_MO, KC_TRNS, KC_TRNS,

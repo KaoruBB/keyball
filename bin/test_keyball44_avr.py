@@ -53,4 +53,35 @@ class ApplicationHexTest(unittest.TestCase):
             with self.assertRaises(ValueError): avr['restoration_files'](p.parent, 'right' if side == 'left' else 'left')
 
 
+class KeyboardSelectionTest(unittest.TestCase):
+    def test_usb_product_selects_only_the_requested_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name,vid,pid in (('44','5957','0400'), ('61','5957','0100'), ('other','1234','0100')):
+                device = root/name
+                device.mkdir()
+                (device/'idVendor').write_text(vid)
+                (device/'idProduct').write_text(pid)
+            for model,name in (('keyball44','44'), ('keyball61','61')):
+                self.assertEqual(avr['connected_usb'](model, root), (root/name).resolve())
+            duplicate = root/'another61'
+            duplicate.mkdir()
+            (duplicate/'idVendor').write_text('5957')
+            (duplicate/'idProduct').write_text('0100')
+            with self.assertRaises(RuntimeError): avr['connected_usb']('keyball61', root)
+
+    def test_backup_model_round_trip_and_cross_model_rejection(self):
+        original = Path(__file__).resolve().parents[1]/'keyball44/doc/recovery/left-avr-backup-20261010T062915Z'
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)/original.name
+            dest.mkdir()
+            for name in ('flash.bin','eeprom.bin'): (dest/name).write_bytes((original/name).read_bytes())
+            with contextlib.redirect_stdout(io.StringIO()): avr['finalize_backup'](dest,'left','1-7','keyball61')
+            self.assertEqual([o.name for o in avr['restoration_files'](dest,'left','keyball61')], ['application.hex','eeprom.bin'])
+            with self.assertRaises(ValueError): avr['restoration_files'](dest,'left','keyball44')
+            with self.assertRaises(ValueError): avr['restoration_files'](original,'left','keyball61')
+            (dest/'application.hex').write_text(':00000001FF\n')
+            with self.assertRaises(ValueError): avr['restoration_files'](dest,'left','keyball61')
+
+
 if __name__ == '__main__': unittest.main()

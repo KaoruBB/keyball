@@ -4,6 +4,8 @@
 作業用PCはLinuxまたはApple Silicon Mac、キーボードはPro Micro / ATmega32U4とCaterinaが対象。
 以下のコマンドはすべて、cloneしたリポジトリのルートで実行する。
 
+Keyball61用は[[file:../../../keyball61/keymaps/kaorubb/README.org][61のガイド]]を参照。追加17キーを無効にして同じ配列を使う。
+
 * 初めて導入する
 
 ** 1. リポジトリと開発環境を用意する

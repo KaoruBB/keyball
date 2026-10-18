@@ -1,0 +1,101 @@
+#+title: Keyball61 kaorubb ユーザーガイド
+
+右ボールのKeyball61 (Pro Micro / ATmega32U4、Caterina) 用。
+Keyball44の[[file:../../../keyball44/keymaps/kaorubb/README.org][kaorubbキーマップ]]を共有し、Linux US・Mac US・Windows JIS、
+OS自動判定、Mod-Tap、レイヤー操作、マウス操作、OLED表示を引き継ぐ。
+コマンドはリポジトリのルートで実行する。開発環境の用意は44のガイドを参照。
+
+* ビルドと検証
+
+既存のdirenv開発環境で実行する：
+
+#+begin_src sh
+bash bin/build-keyball61.sh kaorubb
+python3 qmk_firmware/keyboards/keyball/keyball61/keymaps/kaorubb/verify_firmware.py -v
+#+end_src
+
+シェル連携が無い場合は、それぞれに =direnv exec .= を前置する。
+生成先は =tmp/qmk-0.29.0/keyball_keyball61_kaorubb.hex=。
+検証の末尾が =OK= であることを確認してから書き込む。
+ビルド失敗や容量超過がある場合は書き込まない。
+
+* 左右への書き込み
+
+USB接続した側へ、左右とも同じ61用ファームウェアを書き込む。
+左右接続ケーブルを抜き差しするときは先にUSBを外す。
+
+** Linux
+
+対象のKeyball61だけをUSB接続し、左側、右側の順に実行する。
+各回、=Press the physical reset button twice now= が出たら、USB接続側の物理リセットを素早く2回押す。
+
+#+begin_src sh
+python3 bin/keyball61-avr.py flash left --sudo
+# 完了後、USBを外して右側へ挿し直す。
+python3 bin/keyball61-avr.py flash right --sudo
+#+end_src
+
+スクリプトは配列を再検証し、61のUSB ID (5957:0100) を確認し、書き込みと読み戻し検証を行う。
+=flash write and verification completed.= を確認する。
+=left/right= はUSBを接続した物理側の指定で、左右の識別は61の基板設定を使い、=SPLIT_HAND_MATRIX_GRID_LOW_IS_LEFT= でLowを左と判定する。
+
+** macOS
+
+Linux用スクリプトの代わりにQMKのCaterina書き込みを使う。
+USBを左側へ接続して実行し、リセット待ちになったら物理リセットを2回押す。
+完了後、USBを右側へ挿し直し、同じコマンドとリセット操作を繰り返す。
+
+#+begin_src sh
+make -C tmp/qmk-0.29.0 SKIP_GIT=yes keyball/keyball61:kaorubb:avrdude
+#+end_src
+
+* キーの対応
+
+各半分を上から行、左から列として数える。次の17キーは、マウスを含む全13レイヤーで =KC_NO= (無反応)：
+
+| 側 | 無効にする位置 |
+|----+----------------|
+| 左 | 1行目全部 (6キー)、4行目7列目、5行目1・2列目 |
+| 右 | 1行目全部 (6キー)、4行目1列目、5行目7列目 |
+
+61の2〜4行目の各6キーが、44の1〜3行目に対応する。
+61の左5行目3〜7列目と、右5行目1・2・6列目が、44の親指キーに対応する。
+44のLinux/Windowsベースで無効だった左親指キーも、そのまま無効にする。
+日常操作は44のガイドと同じ。
+
+書き込み後は、左右の文字・親指キー・17個の無効キー・OS切替・マウス操作・OLED表示を実機で確認する。
+
+* バックアップと復元 (Linux、任意)
+
+#+begin_src sh
+python3 bin/keyball61-avr.py backup left --sudo
+python3 bin/keyball61-avr.py backup right --sudo
+python3 bin/keyball61-avr.py restore left --sudo --backup keyball61/doc/recovery/left-avr-backup-TIMESTAMP
+#+end_src
+
+バックアップは =keyball61/doc/recovery/= 以下に保存する。
+機種、左右、ファイルのハッシュを検証してから復元する。44のバックアップは61には復元できない。
+
+* 開発時の検証
+
+44と61を両方ビルドした後、全13レイヤーの対応する全キーが一致することを検証できる：
+
+#+begin_src sh
+bash bin/build-keyball44.sh kaorubb
+python3 qmk_firmware/keyboards/keyball/keyball61/keymaps/kaorubb/test_keymap_equivalence.py -v
+python3 bin/test_keyball44_avr.py -v
+#+end_src
+
+61は44より行列が大きいため、容量削減として未使用のOne Shot (OSM/OSL) 処理を無効にする。
+Mod-Tap、Layer-Tap、Tap-Toggleは有効なまま。OSM/OSLを追加する場合は設定と容量を再確認する。
+LED数はQMK 0.29.0の =RGBLIGHT_LED_COUNT= で指定する。
+キーマップ本体は44キー×13レイヤーだけを保存し、61の10×8行列を80バイトの対応表で参照する。
+追加17キーとスイッチの無い位置は、全レイヤーで =KC_NO= を返す。
+QMKのレイヤー数判定用に宣言する空の =keymaps= は、LTOで除去されることも検証する。
+
+* 左右判定の修正 (2026-10-18)
+
+初期版では左右とも書き込みに成功しても、左右のキーが入れ替わる実機報告があった。
+QMK 0.29.0の標準判定はHighを左とするため、44と同様にLowを左とする設定を追加した。
+修正後は再ビルドし、左右の両方へ同じ修正版HEXを書き込む。
+書き込み後に左右の文字・親指キー・ボールの動きを確認する。

@@ -13,10 +13,14 @@ class ProfileSelectionTest(unittest.TestCase):
 
 
 class FirmwareTest(unittest.TestCase):
+    keyboard = 'keyball44'
+    matrix_size = 48
+    positions = tuple(range(48))
+
     @classmethod
     def setUpClass(cls):
         qmk = Path(__file__).resolve().parents[6]/'tmp/qmk-0.29.0'
-        stem = 'keyball_keyball44_kaorubb'
+        stem = f'keyball_{cls.keyboard}_kaorubb'
         output = subprocess.check_output(['avr-nm', '-S', '--defined-only', str(qmk/'.build'/f'{stem}.elf')], text=True)
         cls.symbols = {name: (int(addr,16),int(sz,16)) for addr,sz,name in re.findall(r'^([0-9a-f]+) ([0-9a-f]+) \w (\S+)$', output, re.M)}
         sections = subprocess.check_output(['avr-objdump', '-h', str(qmk/'.build'/f'{stem}.elf')], text=True)
@@ -29,9 +33,14 @@ class FirmwareTest(unittest.TestCase):
             if record[3] == 0:
                 addr = int.from_bytes(record[1:3], 'big')
                 cls.memory.update(enumerate(record[4:-1], addr))
+        cls.physical_keys = cls.read_keymaps()
+        cls.keys = [tuple(0 if pos is None else layer[pos] for pos in cls.positions) for layer in cls.physical_keys]
+
+    @classmethod
+    def read_keymaps(cls):
         addr,sz = cls.symbols['keymaps']
         data = bytes(cls.memory[i] for i in range(addr,addr+sz))
-        cls.keys = [struct.unpack_from('<48H', data, i) for i in range(0,sz,96)]
+        return [struct.unpack_from(f'<{cls.matrix_size}H', data, i) for i in range(0,sz,cls.matrix_size*2)]
 
     def row(self, layer, row): return self.keys[layer][row*6:row*6+6]
 
