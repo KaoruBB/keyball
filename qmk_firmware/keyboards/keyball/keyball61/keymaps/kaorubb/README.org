@@ -23,11 +23,15 @@ python3 qmk_firmware/keyboards/keyball/keyball61/keymaps/kaorubb/verify_firmware
 
 USB接続した側へ、左右とも同じ61用ファームウェアを書き込む。
 左右接続ケーブルを抜き差しするときは先にUSBを外す。
+初回の書き込みには物理リセットを使う。書き込み後は、左右を接続した状態で、
+Muteキーを長押ししながら右手の =;= キー（上から3行目、右から2番目）を押すと、
+USB接続側が書き込み用のブートローダーに入る。Linux・Mac・Windowsの各SETTINGSレイヤーで使える。
 
 ** Linux
 
 対象のKeyball61だけをUSB接続し、左側、右側の順に実行する。
-各回、=Press the physical reset button twice now= が出たら、USB接続側の物理リセットを素早く2回押す。
+各回、=Press the physical reset button twice now= が出たら、上のキー操作を行うか、
+USB接続側の物理リセットを素早く2回押す。
 
 #+begin_src sh
 python3 bin/keyball61-avr.py flash left --sudo
@@ -42,7 +46,7 @@ python3 bin/keyball61-avr.py flash right --sudo
 ** macOS
 
 Linux用スクリプトの代わりにQMKのCaterina書き込みを使う。
-USBを左側へ接続して実行し、リセット待ちになったら物理リセットを2回押す。
+USBを左側へ接続して実行し、リセット待ちになったら上のキー操作を行うか、物理リセットを2回押す。
 完了後、USBを右側へ挿し直し、同じコマンドとリセット操作を繰り返す。
 
 #+begin_src sh

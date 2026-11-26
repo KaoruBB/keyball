@@ -56,7 +56,7 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
 
     [LINUX_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F12,     KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
-        KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
+        KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        QK_BOOT,            KC_KB_VOLUME_UP,
         UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
@@ -84,7 +84,7 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
 
     [MAC_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG, KC_BRID,         KC_BRIU, KC_MCTL, KC_LPAD, UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD,
-        KC_LCTL, LCTL_T(KC_VOLD), KC_VOLU, KC_F13,  KC_F14,  KC_F15,  KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_VOLU,
+        KC_LCTL, LCTL_T(KC_VOLD), KC_VOLU, KC_F13,  KC_F14,  KC_F15,  KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, QK_BOOT, KC_VOLU,
         UG_PREV, RGB_M_P,        RGB_M_B, UG_SPDU, UG_SPDD, RGB_M_R, RGB_M_TW, RGB_M_T, RGB_M_X, DB_TOGG, KC_F20, KBC_SAVE,
         KC_TRNS, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS, KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),
@@ -111,7 +111,7 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
 
     [WIN_SETTINGS] = KAORUBB_LAYOUT(
         UG_TOGG,        KC_F1,          KC_F2,          KC_F3,      KC_F4,      KC_F5,      KC_F6,          KC_F7,      KC_F12,     KC_F9,          KC_KB_MUTE,         KC_KB_VOLUME_DOWN,
-        KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        KC_TRNS,            KC_KB_VOLUME_UP,
+        KC_LCTL,        LCTL_T(KC_F11), KC_F12,         KC_F13,     KC_F14,     KC_F15,     KC_LEFT,        KC_DOWN,    KC_UP,      KC_RGHT,        QK_BOOT,            KC_KB_VOLUME_UP,
         UG_PREV,        RGB_M_P,        RGB_M_B,        UG_SPDU,    UG_SPDD,    RGB_M_R,    RGB_M_TW,       RGB_M_T,    RGB_M_X,    DB_TOGG,        KC_F20,             KBC_SAVE,
         KBC_RST, KBC_RST, LCTL(LGUI(KC_Q)), PROFILE_CYCLE, KC_TRNS,                     KC_TRNS, KC_TRNS, HYPR(KC_K)
     ),

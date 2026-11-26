@@ -157,7 +157,8 @@ class FirmwareTest(unittest.TestCase):
         layers = json.loads(backup.read_text())['layers']
         # Missing switches under the ball and new profile selectors have no old key to reproduce.
         unused = {18,42,44,45}
-        changed = {(0,19): 0, (2,46): 0xe5, (3,22): 0x7e40, (3,23): 1, (3,47): 1}
+        changed = {(0,19): 0, (2,46): 0xe5, (3,22): 0x7e40, (3,23): 1, (3,47): 1,
+                   (3,31): 0x7c00}  # QK_BOOT on Settings + semicolon
         for layer in range(4):
             for pos,old in enumerate(layers[layer]):
                 if pos in unused: continue
@@ -176,6 +177,7 @@ class FirmwareTest(unittest.TestCase):
             (3,19): 1, (3,24): 0xaa, (3,25): 0xa8, (3,26): 0xab,
             (3,27): 0xae, (3,28): 0xac, (3,29): 0x7827, (3,30): 0xa9,
             (3,22): 0x7e40, (3,23): 1, (3,47): 1,
+            (3,31): 0x7c00,  # QK_BOOT on Settings + semicolon
         }
         for layer in range(4):
             for pos,old in enumerate(layers[layer]):
