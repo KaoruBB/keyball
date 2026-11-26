@@ -71,7 +71,7 @@ const uint16_t PROGMEM KAORUBB_KEYMAP_STORAGE = {
     [MAC_NUM] = KAORUBB_LAYOUT(
         KC_GRV,         KC_1,           KC_2,           KC_3,       KC_4,          KC_5,    KC_6,           KC_7,       KC_8,       KC_9,           KC_0,               KC_RALT,
         KC_LCTL,        LCTL_T(KC_6),   LALT_T(KC_7),   LSFT_T(KC_8),LGUI_T(KC_9), KC_0,    S(KC_BTN1),     KC_BTN1,    KC_BTN2,    RALT_T(KC_LBRC),RGUI_T(KC_RBRC),    KC_RCTL,
-        KC_LSFT,        SCRL_MO,        KC_TRNS,        KC_LBRC,    KC_RBRC,       KC_TRNS, KC_N,           KC_M,       KC_COMM,    KC_DOT,         KC_BSLS,            RSFT_T(KC_MINS),
+        KC_LSFT,        SCRL_MO,        KC_TRNS,        KC_LBRC,    KC_RBRC,       KC_TRNS, KC_N,           KC_PGDN,    KC_PGUP,    KC_DOT,         KC_BSLS,            RSFT_T(KC_MINS),
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_BSPC,                                     KC_RSFT, KC_LGUI, LCTL(LSFT(KC_SCLN))
     ),
 
