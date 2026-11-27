@@ -48,11 +48,12 @@ python3 qmk_firmware/keyboards/keyball/keyball44/keymaps/kaorubb/verify_firmware
 
 末尾に=OK=と表示されれば成功。失敗した場合は原因を確認してから書き込む。
 
-** 4. 左右へ同じファームウェアを書き込む
+** 4. ファームウェアを書き込む
 
 作業対象のKeyball44だけをUSB接続する。左右接続ケーブルは接続したままでよい。
 USBを接続している側へ書き込む。左右接続ケーブルを抜き差しする場合は、先にUSBを外す。
 PCのOSに合う手順を使う。
+左右に同じkeymap を書き込む必要はない。左右で異なるkeymap を使う場合は、左右それぞれの手順を行う。
 
 *** Mac
 
