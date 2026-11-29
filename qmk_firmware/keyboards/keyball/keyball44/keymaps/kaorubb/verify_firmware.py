@@ -110,7 +110,7 @@ class FirmwareTest(unittest.TestCase):
         self.assertEqual(self.row(1,1), (0xe0,0x2123,0x2824,0x25,0x26,0x27))
         self.assertEqual(self.row(5,1), (0xe0,0x2123,0x2424,0x2225,0x2826,0x27))
         self.assertEqual(self.row(1,6), (0x322d,0x31,0x37,0x4b,0x4e,0x081b))
-        self.assertEqual(self.row(5,6), (0x322d,0x31,0x37,0x36,0x10,0x11))
+        self.assertEqual(self.row(5,6), (0x322d,0x31,0x37,0x4b,0x4e,0x11))
         # Basic mouse buttons are QMK 0.29.0 codes; shifted click is a chord, not Mod-Tap.
         for layer in (1,5):
             self.assertEqual(self.row(layer,5)[3:], (0xd2,0xd1,0x02d1))
@@ -172,6 +172,7 @@ class FirmwareTest(unittest.TestCase):
         changed = {
             (0,19): 0x5226,  # Fn replaces Ctrl/F3
             (0,20): 0x477f, (0,21): 0x52c5,  # local layers 3/1 become 7/5
+            (1,39): 0x4b, (1,40): 0x4e,  # Page Up/Down replace comma/M on MAC_NUM
             (3,1): 0xbe, (3,2): 0xbd, (3,3): 0xc1, (3,4): 0xc2, (3,5): 0x7828,
             (3,6): 0xe0, (3,7): 0x21aa, (3,8): 0xa9,
             (3,19): 1, (3,24): 0xaa, (3,25): 0xa8, (3,26): 0xab,
